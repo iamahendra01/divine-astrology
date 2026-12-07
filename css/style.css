@@ -2151,3 +2151,243 @@ mark.ink {
         font-size: 12px;
     }
 }
+
+
+/* =====================================================================
+   FIX v3
+   1) Mobile side-scroll bug (page was wider than the phone screen)
+   2) New "Instant Direct Consultation" card (replaces the old form)
+   3) Service cards: smaller text on mobile, no Call/WhatsApp buttons
+   ===================================================================== */
+
+/* 1) Mobile width fix ------------------------------------------------ */
+html {
+    overflow-x: hidden;
+}
+body {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+/* Root cause: 6 grid columns with "1fr" cannot shrink below their content,
+   so the row of circle icons pushed the whole page wider than the screen. */
+.astro-circles {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.astro-circle-item {
+    min-width: 0;
+}
+.astro-circle-item span:last-child {
+    overflow-wrap: break-word;
+}
+.astro-feature-boxes,
+.stats {
+    grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+}
+.stats {
+    --cols: 2;
+}
+.hero-in > *,
+.astro-main-in > * {
+    min-width: 0;
+}
+
+@media (max-width: 520px) {
+    .astro-circles {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        row-gap: .9rem;
+    }
+    .circle-badge {
+        width: 3.4rem;
+        height: 3.4rem;
+    }
+}
+
+/* 2) New consultation card ------------------------------------------- */
+.hero-in {
+    /* room for the round emblem that sits on top of the card */
+    padding-top: 4.5rem;
+}
+.consult-card {
+    position: relative;
+    margin-top: 2.2rem;
+    padding: 3.1rem 1.25rem 1.25rem;
+    text-align: center;
+    background: #fffdf8;
+    border: 2px solid #d7a94f;
+    border-radius: 1.5rem;
+    box-shadow: 0 0 0 4px rgba(225, 183, 92, .22), var(--shadow);
+    color: var(--fg);
+}
+.cc-emblem {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.4rem;
+    height: 4.4rem;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 30% 30%, #7c104e, #3b0324);
+    border: 3px solid #fffdf8;
+    box-shadow: 0 0 0 2px #d7a94f, 0 8px 18px rgba(47, 4, 8, .35);
+    color: #f5d076;
+}
+.cc-wheel {
+    width: 2.5rem;
+    height: 2.5rem;
+}
+.cc-pill {
+    display: inline-block;
+    max-width: 100%;
+    padding: .28rem .8rem;
+    border-radius: 9999px;
+    background: #fbefc4;
+    color: #5f3a12;
+    font-size: .62rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+.cc-name {
+    margin-top: .7rem;
+    font: 700 clamp(1.2rem, 5.2vw, 1.55rem)/1.25 var(--display);
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    color: var(--deep);
+}
+.cc-role {
+    margin-top: .35rem;
+    font-size: .78rem;
+    line-height: 1.4;
+    color: var(--muted);
+}
+.cc-help {
+    margin-top: 1rem;
+    padding: .9rem .75rem;
+    background: #fdf7ea;
+    border: 1px solid #f0e1bb;
+    border-radius: .9rem;
+}
+.cc-help-label {
+    font-size: .62rem;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #6b5551;
+}
+.cc-number {
+    margin-top: .3rem;
+    font: 700 clamp(1.35rem, 6.6vw, 1.9rem)/1.2 var(--display);
+    color: var(--primary);
+    white-space: nowrap;
+}
+.cc-live {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    margin-top: .35rem;
+    font-size: .7rem;
+    font-weight: 500;
+    color: #1f8a4c;
+}
+.cc-dot {
+    flex: none;
+    width: .55rem;
+    height: .55rem;
+    border-radius: 9999px;
+    background: #6fd49a;
+    box-shadow: 0 0 0 3px rgba(111, 212, 154, .3);
+}
+.cc-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    width: 100%;
+    margin-top: .8rem;
+    padding: .8rem 1rem;
+    border-radius: .65rem;
+    font-size: .92rem;
+    font-weight: 600;
+    line-height: 1.2;
+    box-shadow: 0 8px 16px -8px rgba(47, 4, 8, .55);
+    transition: filter .2s;
+}
+.cc-btn:hover {
+    filter: brightness(1.12);
+}
+.cc-btn .icon {
+    width: 1.1rem;
+    height: 1.1rem;
+}
+.cc-btn-wa {
+    background: #0f9d66;
+    color: #fff;
+}
+.cc-btn-call {
+    background: #4a0a0f;
+    color: #fff;
+}
+.cc-private {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    margin-top: .9rem;
+    font-size: .68rem;
+    line-height: 1.35;
+    color: #6b5551;
+}
+.cc-private .icon {
+    width: .9rem;
+    height: .9rem;
+    color: var(--primary);
+}
+@media (min-width: 1024px) {
+    .consult-card {
+        margin-top: 0;
+        padding-left: 1.75rem;
+        padding-right: 1.75rem;
+    }
+}
+
+/* 3) Service cards: compact text on mobile --------------------------- */
+.service-btns {
+    display: none !important;
+}
+@media (max-width: 639px) {
+    .grid-services {
+        gap: 10px;
+    }
+    .service-body {
+        padding: 9px 9px 12px;
+    }
+    .service-body h3 {
+        font-size: 13.5px;
+        line-height: 1.3;
+    }
+    .service-body p {
+        margin-top: .35rem;
+        font-size: 11px;
+        line-height: 1.45;
+    }
+    .ticks.small {
+        margin-top: .6rem;
+        gap: .3rem;
+    }
+    .ticks.small li {
+        align-items: flex-start;
+        gap: .3rem;
+        font-size: 10.5px;
+        line-height: 1.3;
+    }
+    .ticks.small .icon {
+        width: .8rem;
+        height: .8rem;
+        margin-top: 1px;
+    }
+}
