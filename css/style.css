@@ -2391,3 +2391,13 @@ body {
         margin-top: 1px;
     }
 }
+
+
+@media (max-width: 767px) {
+    .page {
+        padding-bottom: 0;
+    }
+    .footer {
+        padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
+    }
+}
