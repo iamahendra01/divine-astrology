@@ -41,3 +41,33 @@ function setupDotSlider(slideSelector, dotSelector, intervalMs) {
 }
 setupDotSlider('.banner-slide', '.banner-dot', 3000);
 setupDotSlider('.testi-slide', '.testi-dot', 5000);
+
+// Har service card me Call + WhatsApp buttons add karo
+(function () {
+  var phone = "+917986214525";
+  var display = "79862 14525";
+  var waLink = "https://wa.me/917986214525?text=" +
+    encodeURIComponent("Namaste, I'd like to know more about your astrology services.");
+
+  document.querySelectorAll(".service .service-body").forEach(function (body) {
+    if (body.querySelector(".service-actions")) return;
+
+    var title = body.querySelector("h3");
+    var serviceName = title ? title.textContent.trim() : "your services";
+    var link = waLink.replace(
+      encodeURIComponent("your astrology services"),
+      encodeURIComponent(serviceName)
+    );
+
+    var box = document.createElement("div");
+    box.className = "service-actions";
+    box.innerHTML =
+      '<a href="tel:' + phone + '" class="btn btn-maroon btn-sm" aria-label="Call for ' + serviceName + '">' +
+        '<svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> ' + display +
+      '</a>' +
+      '<a href="' + link + '" target="_blank" rel="noopener" class="btn btn-wa btn-sm" aria-label="WhatsApp for ' + serviceName + '">' +
+        '<svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg> ' + display +
+      '</a>';
+    body.appendChild(box);
+  });
+})();
