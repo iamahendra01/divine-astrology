@@ -2401,3 +2401,23 @@ body {
         padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
     }
 }
+
+
+/* Service card Call / WhatsApp buttons */
+.service { display: flex; flex-direction: column; }
+.service .service-body { display: flex; flex-direction: column; flex: 1; }
+.service-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: auto;
+  padding-top: 1rem;
+}
+.service-actions .btn {
+  flex: 1 1 130px;
+  justify-content: center;
+  white-space: nowrap;
+  font-size: .85rem;
+  padding: .6rem .5rem;
+}
+.service-actions .icon { width: 1.1em; height: 1.1em; }
